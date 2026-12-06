@@ -1,4 +1,4 @@
-const CACHE = 'mindtrack-demo-2.9.9';
+const CACHE = 'mindtrack-demo-build19';
 const ASSETS = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(self.clients.claim()); });
