@@ -257,4 +257,173 @@ const discoveryButtons=discoveryObjects.map(([en,es,x,y,w,h],i)=>{const b=docume
 function saveDiscovery(){try{localStorage.setItem(discoveryKey,JSON.stringify([...discoveryFound]))}catch(e){}}
 function renderDiscovery(){const t=ct;discoveryCard.querySelector('h3').textContent=t('Mindful Discovery','Descubrimiento consciente');$('discoveryIntro').textContent=t('Explore the woodland and touch the objects listed below. Take your time.','Explora el bosque y toca los objetos de la lista. Tómate tu tiempo.');$('discoveryStatus').textContent=discoveryFound.size===12?t('✓ Beautifully done! You found every object.','✓ ¡Muy bien! Encontraste todos los objetos.'):t('Discovered: ','Descubiertos: ')+discoveryFound.size+' / 12';$('discoveryReset').textContent=t('Start again','Empezar de nuevo');$('discoveryList').replaceChildren();discoveryObjects.forEach(([en,es],i)=>{const found=discoveryFound.has(i),name=t(en,es),b=discoveryButtons[i];b.setAttribute('aria-label',name);b.setAttribute('aria-pressed',String(found));b.style.borderColor=found?'#fff':'transparent';b.style.boxShadow=found?'0 0 9px 3px #78e3d4':'none';b.textContent=found?'✓':'';b.style.textShadow='0 1px 4px black';const label=document.createElement('span');label.textContent=(found?'✓ ':'○ ')+name;$('discoveryList').append(label)});localizeGameViews()}
 $('discoveryReset').onclick=()=>{if(confirm(ct('Start this discovery again?','¿Empezar este descubrimiento de nuevo?'))){discoveryFound.clear();saveDiscovery();renderDiscovery()}};$('language').addEventListener('change',renderDiscovery);renderDiscovery();
+// Mindful Colors collection
+const coloringSelector = document.createElement('select');
+coloringSelector.id = 'coloringSelector';
+coloringSelector.innerHTML =
+  '<option value="mandala">Lotus Mandala</option>';
+$('mandala').before(coloringSelector);
+
+function localizeColoringSelector(){
+  coloringSelector.setAttribute('aria-label',
+    ct('Choose coloring page','Elegir dibujo'));
+  coloringSelector.options[0].textContent =
+    ct('Lotus Mandala','Mandala de loto');
+}
+$('language').addEventListener(
+  'change',localizeColoringSelector);
+localizeColoringSelector();
+// Stained Glass - Man in the Moon
+const moonOption = new Option(
+  'Man in the Moon','moon');
+coloringSelector.add(moonOption);
+
+const lotusRegions = [...colorRegions];
+const lotusSave = saveColor;
+const lotusRender = renderColor;
+let lotusState = colorState;
+let lotusHistory = colorHistory;
+let lotusSaved = colorSaved;
+let moonState = {};
+let moonHistory = [];
+let moonSaved = true;
+const moonKey = 'mindtrack-moon-1';
+
+try {
+  moonState = JSON.parse(
+    localStorage.getItem(moonKey)||'{}'
+  ) || {};
+} catch(e){}
+
+$('mandala').replaceChildren();
+colorRegions.length = 0;
+
+// Stained glass background
+for(let i=0;i<12;i++){
+  const a=i*Math.PI/6;
+  const b=(i+1)*Math.PI/6;
+  region('path',{d:
+    `M200 200 L${200+190*Math.cos(a)}
+    ${200+190*Math.sin(a)}
+    A190 190 0 0 1
+    ${200+190*Math.cos(b)}
+    ${200+190*Math.sin(b)} Z`
+  });
+}
+
+// Crescent with traditional profile
+region('path',{d:
+  'M280 48 C110 8 35 140 65 255 C95 365 240 390 325 280 C260 315 205 290 182 255 Q170 242 188 232 Q168 223 182 210 L204 198 Q215 192 199 183 Q180 171 185 148 Q195 82 280 48 Z'
+});
+
+// Decorative crescent panels
+region('path',{d:
+  'M280 48 C110 8 35 140 65 255 Q82 300 120 325 Q65 200 135 105 Q190 42 280 48 Z'
+});
+region('path',{d:
+  'M120 325 Q225 400 325 280 Q260 335 182 300 Q145 290 120 325 Z'
+});
+
+// Eye and eyebrow
+region('path',{d:
+  'M125 150 Q150 130 177 147 Q150 140 125 150 Z'
+});
+region('path',{d:
+  'M128 165 Q150 178 175 160 Q150 187 128 165 Z'
+});
+
+// Celestial stars
+for(const [x,y,r] of [
+  [275,115,29],[315,205,25],
+  [240,245,19],[95,65,15]
+]){
+  let d='';
+  for(let j=0;j<8;j++){
+    const a=j*Math.PI/4-Math.PI/2;
+    const s=j%2?r*.28:r;
+    d+=(j?' L':'M')+
+      (x+s*Math.cos(a))+' '+
+      (y+s*Math.sin(a));
+  }
+  region('path',{d:d+' Z'});
+}
+
+const moonRegions = [...colorRegions];
+
+renderColor = function(){
+  lotusRender();
+  const moon=coloringSelector.value==='moon';
+  moonOption.textContent=ct(
+    'Man in the Moon','Hombre en la luna');
+  $('colorTitle').textContent=ct(
+    'Mindful Colors','Colores conscientes');
+  $('colorIntro').textContent=ct(
+    'Choose a color and touch an area.',
+    'Elige un color y toca una zona.');
+  if(moon){
+    $('mandala').setAttribute('aria-label',
+      moonOption.textContent);
+  }
+};
+
+saveColor = function(){
+  if(coloringSelector.value==='moon'){
+    try{
+      const v=JSON.stringify(colorState);
+      localStorage.setItem(moonKey,v);
+      colorSaved=localStorage.getItem(moonKey)===v;
+    }catch(e){colorSaved=false}
+    renderColor();
+  }else{
+    lotusSave();
+  }
+};
+
+function showColoringPage(){
+  const moon=coloringSelector.value==='moon';
+  const nodes=moon?moonRegions:lotusRegions;
+  colorRegions.length=0;
+  colorRegions.push(...nodes);
+  $('mandala').replaceChildren(...nodes);
+  colorState=moon?moonState:lotusState;
+  colorHistory=moon?moonHistory:lotusHistory;
+  colorSaved=moon?moonSaved:lotusSaved;
+  renderColor();
+}
+
+let previousColoringPage='mandala';
+
+coloringSelector.onchange=()=>{
+  if(previousColoringPage==='moon'){
+    moonState=colorState;
+    moonHistory=colorHistory;
+    moonSaved=colorSaved;
+  }else{
+    lotusState=colorState;
+    lotusHistory=colorHistory;
+    lotusSaved=colorSaved;
+  }
+  previousColoringPage=coloringSelector.value;
+  showColoringPage();
+};
+
+$('colorReset').onclick=()=>{
+  if(confirm(ct('Clear this coloring page?',
+    '¿Borrar este dibujo?'))){
+    colorHistory.push({...colorState});
+    colorState={};
+    saveColor();
+  }
+};
+
+showColoringPage();
+ document.title = 'MindTrack · Demo 3.0.21';
+document.querySelectorAll('body *').forEach(el=>{
+  if(el.childElementCount===0 &&
+     el.textContent.includes('3.0.20') &&
+     !['SCRIPT','STYLE'].includes(el.tagName)){
+    el.textContent=el.textContent.replace(
+      '3.0.20','3.0.21');
+  }
+});
 </script></body></html>
