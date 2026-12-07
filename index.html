@@ -426,4 +426,167 @@ document.querySelectorAll('body *').forEach(el=>{
       '3.0.20','3.0.21');
   }
 });
+// Mindful Colors - Expandable Library
+const coloringLibrary = new Map();
+
+function registerColoringPage(id,en,es,key,nodes,state,history,saved){
+  coloringLibrary.set(id,{
+    en,es,key,nodes,state,history,saved
+  });
+  if(!Array.from(coloringSelector.options).some(o=>o.value===id)){
+    coloringSelector.add(new Option(en,id));
+  }
+}
+
+registerColoringPage(
+  'mandala','Lotus Mandala','Mandala de loto',
+  colorKey,lotusRegions,colorState,colorHistory,colorSaved
+);
+
+registerColoringPage(
+  'moon','Man in the Moon','Hombre en la luna',
+  moonKey,moonRegions,moonState,moonHistory,moonSaved
+);
+
+// Celestial Sun artwork
+$('mandala').replaceChildren();
+colorRegions.length=0;
+
+function sunPoint(r,a){
+  return (200+r*Math.cos(a))+' '+(200+r*Math.sin(a));
+}
+
+// Stained glass outer panels
+for(let i=0;i<16;i++){
+  const a=i*Math.PI/8;
+  const b=(i+1)*Math.PI/8;
+  region('path',{d:
+    `M${sunPoint(190,a)}
+    A190 190 0 0 1 ${sunPoint(190,b)}
+    L${sunPoint(145,b)}
+    A145 145 0 0 0 ${sunPoint(145,a)} Z`
+  });
+}
+
+// Sun rays
+for(let i=0;i<16;i++){
+  const a=i*Math.PI/8;
+  region('path',{d:
+    `M${sunPoint(94,a-.19)}
+    Q${sunPoint(125,a-.16)} ${sunPoint(145,a)}
+    Q${sunPoint(125,a+.16)} ${sunPoint(94,a+.19)} Z`
+  });
+}
+
+// Sun face
+region('circle',{cx:200,cy:200,r:94});
+
+// Eyes
+region('path',{d:
+  'M145 182 Q165 158 185 182 Q165 195 145 182 Z'
+});
+region('path',{d:
+  'M215 182 Q235 158 255 182 Q235 195 215 182 Z'
+});
+region('circle',{cx:165,cy:181,r:6});
+region('circle',{cx:235,cy:181,r:6});
+
+// Nose and lips
+region('path',{d:
+  'M200 182 Q192 204 188 213 Q200 222 212 213 Z'
+});
+region('path',{d:
+  'M174 237 Q188 226 200 234 Q212 226 226 237 Q200 259 174 237 Z'
+});
+
+// Cheeks
+region('circle',{cx:149,cy:216,r:12});
+region('circle',{cx:251,cy:216,r:12});
+
+const sunRegions=[...colorRegions];
+const sunKey='mindtrack-sun-1';
+let sunState={};
+
+try{
+  sunState=JSON.parse(
+    localStorage.getItem(sunKey)||'{}'
+  )||{};
+}catch(e){}
+
+registerColoringPage(
+  'sun','Celestial Sun','Sol celestial',
+  sunKey,sunRegions,sunState,[],true
+);
+
+// Shared library engine
+let activeColoringPage='mandala';
+
+renderColor=function(){
+  lotusRender();
+  coloringLibrary.forEach((page,id)=>{
+    const option=Array.from(coloringSelector.options)
+      .find(o=>o.value===id);
+    if(option)option.textContent=ct(page.en,page.es);
+  });
+  $('colorTitle').textContent=ct(
+    'Mindful Colors','Colores conscientes'
+  );
+  $('colorIntro').textContent=ct(
+    'Choose a color and touch an area.',
+    'Elige un color y toca una zona.'
+  );
+  const page=coloringLibrary.get(activeColoringPage);
+  $('mandala').setAttribute(
+    'aria-label',ct(page.en,page.es)
+  );
+};
+
+saveColor=function(){
+  const page=coloringLibrary.get(activeColoringPage);
+  try{
+    const value=JSON.stringify(colorState);
+    localStorage.setItem(page.key,value);
+    colorSaved=localStorage.getItem(page.key)===value;
+  }catch(e){colorSaved=false}
+  page.state=colorState;
+  page.history=colorHistory;
+  page.saved=colorSaved;
+  renderColor();
+};
+
+function openLibraryPage(id){
+  const page=coloringLibrary.get(id);
+  if(!page)return;
+  activeColoringPage=id;
+  coloringSelector.value=id;
+  colorRegions.length=0;
+  colorRegions.push(...page.nodes);
+  $('mandala').replaceChildren(...page.nodes);
+  colorState=page.state;
+  colorHistory=page.history;
+  colorSaved=page.saved;
+  renderColor();
+}
+
+coloringSelector.onchange=()=>{
+  const previous=coloringLibrary.get(activeColoringPage);
+  previous.state=colorState;
+  previous.history=colorHistory;
+  previous.saved=colorSaved;
+  openLibraryPage(coloringSelector.value);
+};
+
+openLibraryPage('mandala');
+
+// Version 3.0.22
+document.title='MindTrack · Demo 3.0.22';
+document.querySelectorAll('body *').forEach(el=>{
+  if(el.childElementCount===0 &&
+     el.textContent.includes('3.0.21') &&
+     !['SCRIPT','STYLE'].includes(el.tagName)){
+    el.textContent=el.textContent.replace(
+      '3.0.21','3.0.22'
+    );
+  }
+});
 </script></body></html>
