@@ -578,14 +578,60 @@ coloringSelector.onchange=()=>{
 
 openLibraryPage('mandala');
 
-// Version 3.0.22
-document.title='MindTrack · Demo 3.0.22';
+// Stained Glass Mountain Landscape
+$('mandala').replaceChildren();
+colorRegions.length=0;
+
+const landscapePieces=[
+'M10 10 H200 L140 90 L10 150 Z',
+'M200 10 H390 V150 L260 90 Z',
+'M140 90 L200 10 L260 90 L200 150 Z',
+'M10 150 L140 90 L200 150 L100 210 Z',
+'M390 150 L260 90 L200 150 L300 210 Z',
+'M10 150 L100 210 L10 280 Z',
+'M100 210 L200 150 L300 210 L200 260 Z',
+'M390 150 L300 210 L390 280 Z',
+'M10 280 L100 210 L200 260 L110 320 Z',
+'M390 280 L300 210 L200 260 L290 320 Z',
+'M110 320 L200 260 L290 320 L200 350 Z',
+'M10 280 L110 320 L200 350 L10 390 Z',
+'M390 280 L290 320 L200 350 L390 390 Z',
+'M10 390 L200 350 L390 390 Z'
+];
+
+landscapePieces.forEach(d=>region('path',{d}));
+
+region('circle',{cx:200,cy:85,r:32});
+
+const landscapeRegions=[...colorRegions];
+const landscapeKey='mindtrack-landscape-1';
+let landscapeState={};
+
+try{
+  landscapeState=JSON.parse(
+    localStorage.getItem(landscapeKey)||'{}'
+  )||{};
+}catch(e){}
+
+registerColoringPage(
+  'landscape',
+  'Mountain Serenity',
+  'Serenidad de montaña',
+  landscapeKey,
+  landscapeRegions,
+  landscapeState,[],true
+);
+
+openLibraryPage('mandala');
+ 
+ // Version 3.0.23
+document.title='MindTrack · Demo 3.0.23';
 document.querySelectorAll('body *').forEach(el=>{
   if(el.childElementCount===0 &&
      el.textContent.includes('3.0.21') &&
      !['SCRIPT','STYLE'].includes(el.tagName)){
     el.textContent=el.textContent.replace(
-      '3.0.21','3.0.22'
+      '3.0.21','3.0.23'
     );
   }
 });
