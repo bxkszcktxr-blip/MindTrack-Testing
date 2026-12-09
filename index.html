@@ -624,14 +624,78 @@ registerColoringPage(
 
 openLibraryPage('mandala');
  
- // Version 3.0.23
-document.title='MindTrack · Demo 3.0.23';
+ // Oasis Heart and Rose
+$('mandala').replaceChildren();
+colorRegions.length=0;
+
+const oasisHeartPieces=[
+  // Heart
+  'M200 95 C100 -5 20 100 65 185 Q105 245 200 340 Q295 245 335 185 C380 100 300 -5 200 95 Z',
+  // Leaves
+  'M155 190 Q65 105 80 220 Q110 245 155 190 Z',
+  'M245 190 Q335 105 320 220 Q290 245 245 190 Z',
+  // Outer rose petals
+  'M200 100 Q115 55 110 145 Q75 205 155 225 Q200 265 245 225 Q325 205 290 145 Q285 55 200 100 Z',
+  'M200 100 Q140 65 130 145 Q165 135 200 165 Z',
+  'M200 100 Q260 65 270 145 Q235 135 200 165 Z',
+  'M130 145 Q90 190 155 225 L200 165 Z',
+  'M270 145 Q310 190 245 225 L200 165 Z',
+  'M155 225 Q200 265 245 225 L200 165 Z',
+  // Inner petals
+  'M160 135 Q200 105 240 135 L225 180 Q200 205 175 180 Z',
+  'M175 145 Q200 125 225 145 Q215 180 190 170 Z',
+  // Banner tails
+  'M90 240 L25 230 L45 260 L25 290 L100 280 Z',
+  'M310 240 L375 230 L355 260 L375 290 L300 280 Z',
+  // Main banner
+  'M65 230 Q200 270 335 230 L335 280 Q200 320 65 280 Z'
+];
+
+oasisHeartPieces.forEach(d=>region('path',{d}));
+
+const oasisLetter=document.createElementNS(
+  'http://www.w3.org/2000/svg','text'
+);
+oasisLetter.setAttribute('x','200');
+oasisLetter.setAttribute('y','280');
+oasisLetter.setAttribute('text-anchor','middle');
+oasisLetter.setAttribute('font-size','29');
+oasisLetter.setAttribute('font-family','serif');
+oasisLetter.setAttribute('font-weight','bold');
+oasisLetter.setAttribute('fill','#222');
+oasisLetter.setAttribute('pointer-events','none');
+oasisLetter.textContent='OASIS';
+$('mandala').append(oasisLetter);
+
+const oasisHeartRegions=[
+  ...colorRegions,oasisLetter
+];
+const oasisHeartKey='mindtrack-oasis-heart-1';
+let oasisHeartState={};
+
+try{
+  oasisHeartState=JSON.parse(
+    localStorage.getItem(oasisHeartKey)||'{}'
+  )||{};
+}catch(e){}
+
+registerColoringPage(
+  'oasisheart',
+  'Oasis Heart & Rose',
+  'Corazón y rosa de Oasis',
+  oasisHeartKey,
+  oasisHeartRegions,
+  oasisHeartState,[],true
+);
+
+openLibraryPage('mandala');// Version 3.0.23
+document.title='MindTrack · Demo 3.0.24';
 document.querySelectorAll('body *').forEach(el=>{
   if(el.childElementCount===0 &&
      el.textContent.includes('3.0.21') &&
      !['SCRIPT','STYLE'].includes(el.tagName)){
     el.textContent=el.textContent.replace(
-      '3.0.21','3.0.23'
+      '3.0.21','3.0.24'
     );
   }
 });
