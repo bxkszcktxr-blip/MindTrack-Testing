@@ -1,4 +1,4 @@
-const CACHE = 'mindtrack-demo-build20';
+const CACHE = 'mindtrack-demo-build24';
 const ASSETS = [
   './index.html',
   './manifest.webmanifest',
