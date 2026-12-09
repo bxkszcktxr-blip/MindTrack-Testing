@@ -630,28 +630,31 @@ colorRegions.length=0;
 
 const oasisHeartPieces=[
   // Heart
-  'M200 95 C100 -5 20 100 65 185 Q105 245 200 340 Q295 245 335 185 C380 100 300 -5 200 95 Z',
+  'M200 100 C150 20 55 32 48 118 C39 205 132 290 200 365 C268 290 361 205 352 118 C345 32 250 20 200 100 Z',
   // Leaves
-  'M155 190 Q65 105 80 220 Q110 245 155 190 Z',
-  'M245 190 Q335 105 320 220 Q290 245 245 190 Z',
-  // Outer rose petals
-  'M200 100 Q115 55 110 145 Q75 205 155 225 Q200 265 245 225 Q325 205 290 145 Q285 55 200 100 Z',
-  'M200 100 Q140 65 130 145 Q165 135 200 165 Z',
-  'M200 100 Q260 65 270 145 Q235 135 200 165 Z',
-  'M130 145 Q90 190 155 225 L200 165 Z',
-  'M270 145 Q310 190 245 225 L200 165 Z',
-  'M155 225 Q200 265 245 225 L200 165 Z',
-  // Inner petals
-  'M160 135 Q200 105 240 135 L225 180 Q200 205 175 180 Z',
-  'M175 145 Q200 125 225 145 Q215 180 190 170 Z',
+  'M155 196 C112 194 72 165 76 120 C116 128 151 151 155 196 Z',
+  'M245 196 C288 194 328 165 324 120 C284 128 249 151 245 196 Z',
+  // Outer rose silhouette and petals
+  'M200 90 C157 55 108 85 113 132 C78 154 91 208 145 222 C169 256 231 256 255 222 C309 208 322 154 287 132 C292 85 243 55 200 90 Z',
+  'M200 90 C157 55 108 85 113 132 C147 119 177 128 200 158 Z',
+  'M200 90 C243 55 292 85 287 132 C253 119 223 128 200 158 Z',
+  'M113 132 C78 154 91 208 145 222 C147 191 171 169 200 158 C177 128 147 119 113 132 Z',
+  'M287 132 C322 154 309 208 255 222 C253 191 229 169 200 158 C223 128 253 119 287 132 Z',
+  'M145 222 C169 256 231 256 255 222 C253 191 229 169 200 158 C171 169 147 191 145 222 Z',
+  // Inner curled petals
+  'M150 139 C160 104 221 98 249 139 C255 170 227 199 200 211 C173 199 145 170 150 139 Z',
+  'M169 140 C184 119 222 119 232 143 C224 166 206 181 188 173 C176 167 171 154 169 140 Z',
   // Banner tails
-  'M90 240 L25 230 L45 260 L25 290 L100 280 Z',
-  'M310 240 L375 230 L355 260 L375 290 L300 280 Z',
+  'M83 245 L22 233 L43 263 L22 292 Q62 306 105 286 Z',
+  'M317 245 L378 233 L357 263 L378 292 Q338 306 295 286 Z',
   // Main banner
-  'M65 230 Q200 270 335 230 L335 280 Q200 320 65 280 Z'
+  'M62 232 Q200 274 338 232 L338 283 Q200 325 62 283 Z'
 ];
 
-oasisHeartPieces.forEach(d=>region('path',{d}));
+oasisHeartPieces.forEach(d=>{
+  region('path',{d});
+  colorRegions[colorRegions.length-1].setAttribute('stroke-width','4.5');
+});
 
 const oasisLetter=document.createElementNS(
   'http://www.w3.org/2000/svg','text'
@@ -663,6 +666,7 @@ oasisLetter.setAttribute('font-size','29');
 oasisLetter.setAttribute('font-family','serif');
 oasisLetter.setAttribute('font-weight','bold');
 oasisLetter.setAttribute('fill','#222');
+oasisLetter.style.setProperty('fill','#222','important');
 oasisLetter.setAttribute('pointer-events','none');
 oasisLetter.textContent='OASIS';
 $('mandala').append(oasisLetter);
@@ -688,14 +692,14 @@ registerColoringPage(
   oasisHeartState,[],true
 );
 
-openLibraryPage('mandala');// Version 3.0.23
-document.title='MindTrack · Demo 3.0.24';
+openLibraryPage('mandala');// Version 3.0.25
+document.title='MindTrack · Demo 3.0.25';
 document.querySelectorAll('body *').forEach(el=>{
   if(el.childElementCount===0 &&
      el.textContent.includes('3.0.21') &&
      !['SCRIPT','STYLE'].includes(el.tagName)){
     el.textContent=el.textContent.replace(
-      '3.0.21','3.0.24'
+      '3.0.21','3.0.25'
     );
   }
 });
