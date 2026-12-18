@@ -1,0 +1,13 @@
+// Mindful Colors catalog. Add a finished page here alongside its PNG and
+// matching region map. Never change the ID/version for existing geometry.
+// The service worker uses this same catalog to cache every page offline.
+self.MINDTRACK_COLORING_PAGES = [
+  {
+    id: 'mountain-serenity-v1',
+    en: 'Mountain Serenity',
+    es: 'Serenidad de montaña',
+    artwork: 'coloring-mountain-serenity-v1.png',
+    map: 'coloring-mountain-serenity-v1-map.png',
+    regions: 87
+  }
+];
