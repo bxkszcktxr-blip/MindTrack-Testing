@@ -1,6 +1,6 @@
-importScripts('./coloring-pages.js?v=3.0.29');
-const CACHE='mindtrack-3.0.29';
-const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./coloring-pages.js?v=3.0.29',...self.MINDTRACK_COLORING_PAGES.flatMap(page=>['./'+page.artwork,'./'+page.map])];
+importScripts('./coloring-pages.js?v=3.0.30');
+const CACHE='mindtrack-3.0.30';
+const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./coloring-pages.js?v=3.0.30',...self.MINDTRACK_COLORING_PAGES.flatMap(page=>['./'+page.artwork,'./'+page.map])];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

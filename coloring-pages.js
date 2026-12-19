@@ -9,5 +9,13 @@ self.MINDTRACK_COLORING_PAGES = [
     artwork: 'coloring-mountain-serenity-v1.png',
     map: 'coloring-mountain-serenity-v1-map.png',
     regions: 87
+  },
+  {
+    id: 'swallow-v1',
+    en: 'Swallow',
+    es: 'Golondrina',
+    artwork: 'coloring-swallow-v1.png',
+    map: 'coloring-swallow-v1-map.png',
+    regions: 97
   }
 ];
