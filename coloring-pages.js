@@ -25,5 +25,13 @@ self.MINDTRACK_COLORING_PAGES = [
     artwork: 'coloring-lighthouse-night-v1.png',
     map: 'coloring-lighthouse-night-v1-map.png',
     regions: 89
+  },
+  {
+    id: 'butterfly-blossoms-v1',
+    en: 'Butterfly and Blossoms',
+    es: 'Mariposa y flores',
+    artwork: 'coloring-butterfly-blossoms-v1.png',
+    map: 'coloring-butterfly-blossoms-v1-map.png',
+    regions: 103
   }
 ];
