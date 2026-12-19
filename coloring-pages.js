@@ -17,5 +17,13 @@ self.MINDTRACK_COLORING_PAGES = [
     artwork: 'coloring-swallow-v1.png',
     map: 'coloring-swallow-v1-map.png',
     regions: 97
+  },
+  {
+    id: 'lighthouse-night-v1',
+    en: 'Lighthouse at Night',
+    es: 'Faro nocturno',
+    artwork: 'coloring-lighthouse-night-v1.png',
+    map: 'coloring-lighthouse-night-v1-map.png',
+    regions: 89
   }
 ];
