@@ -57,5 +57,13 @@ self.MINDTRACK_COLORING_PAGES = [
     artwork: 'coloring-owl-v1.png',
     map: 'coloring-owl-v1-map.png',
     regions: 138
+  },
+  {
+    id: 'koi-v1',
+    en: 'Koi Fish',
+    es: 'Pez koi',
+    artwork: 'coloring-koi-v1.png',
+    map: 'coloring-koi-v1-map.png',
+    regions: 152
   }
 ];
