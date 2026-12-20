@@ -33,5 +33,13 @@ self.MINDTRACK_COLORING_PAGES = [
     artwork: 'coloring-butterfly-blossoms-v1.png',
     map: 'coloring-butterfly-blossoms-v1-map.png',
     regions: 103
+  },
+  {
+    id: 'lotus-v1',
+    en: 'Lotus',
+    es: 'Loto',
+    artwork: 'coloring-lotus-v1.png',
+    map: 'coloring-lotus-v1-map.png',
+    regions: 71
   }
 ];
