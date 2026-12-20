@@ -49,5 +49,13 @@ self.MINDTRACK_COLORING_PAGES = [
     artwork: 'coloring-turtle-v1.png',
     map: 'coloring-turtle-v1-map.png',
     regions: 156
+  },
+  {
+    id: 'owl-v1',
+    en: 'Owl',
+    es: 'Búho',
+    artwork: 'coloring-owl-v1.png',
+    map: 'coloring-owl-v1-map.png',
+    regions: 138
   }
 ];
