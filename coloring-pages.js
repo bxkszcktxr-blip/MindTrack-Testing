@@ -41,5 +41,13 @@ self.MINDTRACK_COLORING_PAGES = [
     artwork: 'coloring-lotus-v1.png',
     map: 'coloring-lotus-v1-map.png',
     regions: 71
+  },
+  {
+    id: 'turtle-v1',
+    en: 'Sea Turtle',
+    es: 'Tortuga marina',
+    artwork: 'coloring-turtle-v1.png',
+    map: 'coloring-turtle-v1-map.png',
+    regions: 156
   }
 ];
